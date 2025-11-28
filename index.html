@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네이버 올인원 포털</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .tab-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .tab-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .tab-btn {
+            padding: 15px 10px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #666;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            min-height: 600px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideIn 0.4s;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-btn {
+            padding: 18px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .result-item {
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .result-item:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+            border-color: #667eea;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .result-title a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .result-title a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .result-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-meta {
+            font-size: 0.9em;
+            color: #999;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .result-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .translate-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .translate-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .translate-box label {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .translate-box textarea {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            min-height: 250px;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .translate-box textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .lang-select {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lang-select select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-select select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .lang-arrow {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .no-results::before {
+            content: "🔍";
+            display: block;
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .book-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+        }
+
+        .book-image {
+            width: 100px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .book-info {
+            flex: 1;
+        }
+
+        .price-info {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .discount-price {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .translate-area {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .tab-buttons {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            .book-item {
+                grid-template-columns: 1fr;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+        }
+
+        .quick-translate {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quick-translate input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .quick-result {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 네이버 올인원 포털</h1>
+            <p>검색, 번역, 정보 조회를 한 곳에서 모두 해결하세요</p>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('news')">📰 뉴스</button>
+                <button class="tab-btn" onclick="switchTab('blog')">📝 블로그</button>
+                <button class="tab-btn" onclick="switchTab('book')">📚 도서</button>
+                <button class="tab-btn" onclick="switchTab('encyc')">📖 백과사전</button>
+                <button class="tab-btn" onclick="switchTab('cafe')">☕ 카페</button>
+                <button class="tab-btn" onclick="switchTab('web')">🌐 웹문서</button>
+                <button class="tab-btn" onclick="switchTab('image')">🖼️ 이미지</button>
+                <button class="tab-btn" onclick="switchTab('translate')">🔄 번역</button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- 뉴스 검색 -->
+            <div id="news" class="tab-content active">
+                <h2 class="section-title">📰 뉴스 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="newsInput" class="search-input" placeholder="검색어를 입력하세요..." onkeypress="if(event.key==='Enter') searchNews()">
+                        <button class="search-btn" onclick="searchNews()">🔍 검색</button>
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" onclick="setNewsSort('date')">최신순</button>
+                        <button class="filter-btn" onclick="setNewsSort('sim')">관련도순</button>
+                    </div>
+                </div>
+                <div id="newsResults" class="results"></div>
+            </div>
+
+            <!-- 블로그 검색 -->
+            <div id="blog" class="tab-content">
+                <h2 class="section-title">📝 블로그 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="blogInput" class="search-input" placeholder="검색어를 입력하세요..." onkeypress="if(event.key==='Enter') searchBlog()">
+                        <button class="search-btn" onclick="searchBlog()">🔍 검색</button>
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" onclick="setBlogSort('sim')">정확도순</button>
+                        <button class="filter-btn" onclick="setBlogSort('date')">최신순</button>
+                    </div>
+                </div>
+                <div id="blogResults" class="results"></div>
+            </div>
+
+            <!-- 책 검색 -->
+            <div id="book" class="tab-content">
+                <h2 class="section-title">📚 도서 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="bookInput" class="search-input" placeholder="책 제목, 저자, ISBN을 입력하세요..." onkeypress="if(event.key==='Enter') searchBook()">
+                        <button class="search-btn" onclick="searchBook()">🔍 검색</button>
+                    </div>
+                </div>
+                <div id="bookResults" class="results"></div>
+            </div>
+
+            <!-- 백과사전 검색 -->
+            <div id="encyc" class="tab-content">
+                <h2 class="section-title">📖 백과사전</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="encycInput" class="search-input" placeholder="지식 검색어를 입력하세요..." onkeypress="if(event.key==='Enter') searchEncyc()">
+                        <button class="search-btn" onclick="searchEncyc()">🔍 검색</button>
+                    </div>
+                </div>
+                <div id="encycResults" class="results"></div>
+            </div>
+
+            <!-- 카페 검색 -->
+            <div id="cafe" class="tab-content">
+                <h2 class="section-title">☕ 카페 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="cafeInput" class="search-input" placeholder="카페 게시글을 검색하세요..." onkeypress="if(event.key==='Enter') searchCafe()">
+                        <button class="search-btn" onclick="searchCafe()">🔍 검색</button>
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" onclick="setCafeSort('sim')">정확도순</button>
+                        <button class="filter-btn" onclick="setCafeSort('date')">최신순</button>
+                    </div>
+                </div>
+                <div id="cafeResults" class="results"></div>
+            </div>
+
+            <!-- 웹문서 검색 -->
+            <div id="web" class="tab-content">
+                <h2 class="section-title">🌐 웹문서 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="webInput" class="search-input" placeholder="웹 문서를 검색하세요..." onkeypress="if(event.key==='Enter') searchWeb()">
+                        <button class="search-btn" onclick="searchWeb()">🔍 검색</button>
+                    </div>
+                </div>
+                <div id="webResults" class="results"></div>
+            </div>
+
+            <!-- 이미지 검색 -->
+            <div id="image" class="tab-content">
+                <h2 class="section-title">🖼️ 이미지 검색</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="imageInput" class="search-input" placeholder="이미지를 검색하세요..." onkeypress="if(event.key==='Enter') searchImage()">
+                        <button class="search-btn" onclick="searchImage()">🔍 검색</button>
+                    </div>
+                    <div class="filter-options">
+                        <button class="filter-btn active" onclick="setImageFilter('all')">전체</button>
+                        <button class="filter-btn" onclick="setImageFilter('large')">큰 이미지</button>
+                        <button class="filter-btn" onclick="setImageFilter('medium')">중간</button>
+                        <button class="filter-btn" onclick="setImageFilter('small')">작은 이미지</button>
+                    </div>
+                </div>
+                <div id="imageResults" class="results" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
+            </div>
+
+            <!-- 번역 -->
+            <div id="translate" class="tab-content">
+                <h2 class="section-title">🔄 번역</h2>
+                
+                <div class="lang-select">
+                    <label style="font-weight: 700;">언어 선택:</label>
+                    <select id="sourceLang" onchange="updateTranslateButton()">
+                        <option value="ko">한국어</option>
+                        <option value="en">영어</option>
+                        <option value="ja">일본어</option>
+                        <option value="zh-CN">중국어(간체)</option>
+                        <option value="zh-TW">중국어(번체)</option>
+                        <option value="es">스페인어</option>
+                        <option value="fr">프랑스어</option>
+                        <option value="de">독일어</option>
+                        <option value="ru">러시아어</option>
+                        <option value="vi">베트남어</option>
+                        <option value="th">태국어</option>
+                        <option value="id">인도네시아어</option>
+                    </select>
+                    <span class="lang-arrow">→</span>
+                    <select id="targetLang" onchange="updateTranslateButton()">
+                        <option value="en">영어</option>
+                        <option value="ko">한국어</option>
+                        <option value="ja">일본어</option>
+                        <option value="zh-CN">중국어(간체)</option>
+                        <option value="zh-TW">중국어(번체)</option>
+                        <option value="es">스페인어</option>
+                        <option value="fr">프랑스어</option>
+                        <option value="de">독일어</option>
+                        <option value="ru">러시아어</option>
+                        <option value="vi">베트남어</option>
+                        <option value="th">태국어</option>
+                        <option value="id">인도네시아어</option>
+                    </select>
+                    <button class="filter-btn" onclick="swapLanguages()">⇄ 언어 바꾸기</button>
+                </div>
+
+                <div class="translate-area">
+                    <div class="translate-box">
+                        <label>원문 입력</label>
+                        <textarea id="sourceText" placeholder="번역할 텍스트를 입력하세요..."></textarea>
+                    </div>
+                    <div class="translate-box">
+                        <label>번역 결과</label>
+                        <textarea id="translatedText" readonly placeholder="번역 결과가 여기에 표시됩니다..."></textarea>
+                    </div>
+                </div>
+                <button class="search-btn" onclick="translateText()" style="width: 100%; padding: 20px; font-size: 18px;">🔄 번역하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API 키 설정 (2개 API 키 로드밸런싱)
+        const API_KEYS = [
+            { id: 'tjv22e0364', secret: 'ls8qLh8Gz6Z1rAyRMSNkvetLn0o1XGrOh4lk2cbn' },
+            { id: 'q1pRII4kxoLoG6cpfqbf', secret: '3sXuF0HHU6' }
+        ];
+        
+        let currentKeyIndex = 0;
+
+        // API 키 로테이션
+        function getAPIKey() {
+            const key = API_KEYS[currentKeyIndex];
+            currentKeyIndex = (currentKeyIndex + 1) % API_KEYS.length;
+            return key;
+        }
+
+        // 정렬 옵션
+        let newsSort = 'date';
+        let blogSort = 'sim';
+        let cafeSort = 'sim';
+        let imageFilter = 'all';
+
+        // 탭 전환
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // HTML 태그 제거
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        // 로딩 표시
+        function showLoading(elementId) {
+            document.getElementById(elementId).innerHTML = '<div class="loading"><div class="spinner"></div><p>검색 중입니다...</p></div>';
+        }
+
+        // 에러 표시
+        function showError(elementId, message) {
+            document.getElementById(elementId).innerHTML = `<div class="error">❌ ${message}</div>`;
+        }
+
+        // 정렬 옵션 설정
+        function setNewsSort(sort) {
+            newsSort = sort;
+            document.querySelectorAll('#news .filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (document.getElementById('newsInput').value.trim()) {
+                searchNews();
+            }
+        }
+
+        function setBlogSort(sort) {
+            blogSort = sort;
+            document.querySelectorAll('#blog .filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (document.getElementById('blogInput').value.trim()) {
+                searchBlog();
+            }
+        }
+
+        function setCafeSort(sort) {
+            cafeSort = sort;
+            document.querySelectorAll('#cafe .filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (document.getElementById('cafeInput').value.trim()) {
+                searchCafe();
+            }
+        }
+
+        function setImageFilter(filter) {
+            imageFilter = filter;
+            document.querySelectorAll('#image .filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (document.getElementById('imageInput').value.trim()) {
+                searchImage();
+            }
+        }
+
+        // 뉴스 검색
+        async function searchNews() {
+            const query = document.getElementById('newsInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('newsResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/news.json?query=${encodeURIComponent(query)}&display=20&sort=${newsSort}`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        const pubDate = new Date(item.pubDate).toLocaleString('ko-KR');
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                <div class="result-description">${stripHtml(item.description)}</div>
+                                <div class="result-meta">
+                                    <span>📅 ${pubDate}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('newsResults').innerHTML = html;
+                } else {
+                    document.getElementById('newsResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('newsResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 블로그 검색
+        async function searchBlog() {
+            const query = document.getElementById('blogInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('blogResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/blog.json?query=${encodeURIComponent(query)}&display=20&sort=${blogSort}`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                <div class="result-description">${stripHtml(item.description)}</div>
+                                <div class="result-meta">
+                                    <span>✍️ ${item.bloggername}</span>
+                                    <span>📅 ${item.postdate}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('blogResults').innerHTML = html;
+                } else {
+                    document.getElementById('blogResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('blogResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 책 검색
+        async function searchBook() {
+            const query = document.getElementById('bookInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('bookResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/book.json?query=${encodeURIComponent(query)}&display=20`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        const discount = item.discount ? item.discount : item.price;
+                        const hasDiscount = item.discount && item.discount < item.price;
+                        
+                        html += `
+                            <div class="result-item">
+                                <div class="book-item">
+                                    <img src="${item.image}" alt="${stripHtml(item.title)}" class="book-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22140%22%3E%3Crect fill=%22%23ddd%22 width=%22100%22 height=%22140%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22%3E📚%3C/text%3E%3C/svg%3E'">
+                                    <div class="book-info">
+                                        <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                        <div class="result-description">${stripHtml(item.description)}</div>
+                                        <div class="result-meta">
+                                            <span>✍️ ${item.author}</span>
+                                            <span>📚 ${item.publisher}</span>
+                                            <span>📅 ${item.pubdate}</span>
+                                        </div>
+                                        <div class="price-info">
+                                            ${hasDiscount ? `<span class="original-price">${item.price.toLocaleString()}원</span>` : ''}
+                                            <span class="discount-price">${discount.toLocaleString()}원</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('bookResults').innerHTML = html;
+                } else {
+                    document.getElementById('bookResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('bookResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 백과사전 검색
+        async function searchEncyc() {
+            const query = document.getElementById('encycInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('encycResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/encyc.json?query=${encodeURIComponent(query)}&display=20`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                <div class="result-description">${stripHtml(item.description)}</div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('encycResults').innerHTML = html;
+                } else {
+                    document.getElementById('encycResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('encycResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 카페 검색
+        async function searchCafe() {
+            const query = document.getElementById('cafeInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('cafeResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/cafearticle.json?query=${encodeURIComponent(query)}&display=20&sort=${cafeSort}`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                <div class="result-description">${stripHtml(item.description)}</div>
+                                <div class="result-meta">
+                                    <span>☕ ${item.cafename}</span>
+                                    <span>📅 ${item.cafeurl}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('cafeResults').innerHTML = html;
+                } else {
+                    document.getElementById('cafeResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('cafeResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 웹문서 검색
+        async function searchWeb() {
+            const query = document.getElementById('webInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('webResults');
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch(`https://openapi.naver.com/v1/search/webkr.json?query=${encodeURIComponent(query)}&display=20`, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title"><a href="${item.link}" target="_blank">${stripHtml(item.title)}</a></div>
+                                <div class="result-description">${stripHtml(item.description)}</div>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('webResults').innerHTML = html;
+                } else {
+                    document.getElementById('webResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('webResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 이미지 검색
+        async function searchImage() {
+            const query = document.getElementById('imageInput').value.trim();
+            if (!query) {
+                alert('검색어를 입력해주세요.');
+                return;
+            }
+
+            showLoading('imageResults');
+
+            try {
+                const apiKey = getAPIKey();
+                let url = `https://openapi.naver.com/v1/search/image?query=${encodeURIComponent(query)}&display=30`;
+                if (imageFilter !== 'all') {
+                    url += `&filter=${imageFilter}`;
+                }
+
+                const response = await fetch(url, {
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.items && data.items.length > 0) {
+                    let html = '';
+                    data.items.forEach(item => {
+                        html += `
+                            <div class="result-item" style="padding: 10px;">
+                                <a href="${item.link}" target="_blank">
+                                    <img src="${item.thumbnail}" alt="${stripHtml(item.title)}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;">
+                                    <div style="font-size: 13px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${stripHtml(item.title)}</div>
+                                </a>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('imageResults').innerHTML = html;
+                } else {
+                    document.getElementById('imageResults').innerHTML = '<div class="no-results">검색 결과가 없습니다</div>';
+                }
+            } catch (error) {
+                showError('imageResults', '검색 중 오류가 발생했습니다: ' + error.message);
+            }
+        }
+
+        // 번역
+        async function translateText() {
+            const sourceText = document.getElementById('sourceText').value.trim();
+            const sourceLang = document.getElementById('sourceLang').value;
+            const targetLang = document.getElementById('targetLang').value;
+
+            if (!sourceText) {
+                alert('번역할 텍스트를 입력해주세요.');
+                return;
+            }
+
+            if (sourceLang === targetLang) {
+                alert('원문 언어와 번역 언어가 같습니다. 다른 언어를 선택해주세요.');
+                return;
+            }
+
+            document.getElementById('translatedText').value = '번역 중...';
+
+            try {
+                const apiKey = getAPIKey();
+                const response = await fetch('https://openapi.naver.com/v1/papago/n2mt', {
+                    method: 'POST',
+                    headers: {
+                        'X-Naver-Client-Id': apiKey.id,
+                        'X-Naver-Client-Secret': apiKey.secret,
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `source=${sourceLang}&target=${targetLang}&text=${encodeURIComponent(sourceText)}`
+                });
+
+                const data = await response.json();
+
+                if (data.message && data.message.result) {
+                    document.getElementById('translatedText').value = data.message.result.translatedText;
+                } else {
+                    document.getElementById('translatedText').value = '번역에 실패했습니다.';
+                }
+            } catch (error) {
+                document.getElementById('translatedText').value = '번역 중 오류가 발생했습니다: ' + error.message;
+            }
+        }
+
+        // 언어 교체
+        function swapLanguages() {
+            const sourceLang = document.getElementById('sourceLang');
+            const targetLang = document.getElementById('targetLang');
+            const sourceText = document.getElementById('sourceText');
+            const translatedText = document.getElementById('translatedText');
+
+            [sourceLang.value, targetLang.value] = [targetLang.value, sourceLang.value];
+            [sourceText.value, translatedText.value] = [translatedText.value, sourceText.value];
+        }
+
+        function updateTranslateButton() {
+            const sourceLang = document.getElementById('sourceLang').value;
+            const targetLang = document.getElementById('targetLang').value;
+            
+            if (sourceLang === targetLang) {
+                document.getElementById('targetLang').value = sourceLang === 'ko' ? 'en' : 'ko';
+            }
+        }
+
+        // 페이지 로드 시 이벤트
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('네이버 올인원 포털이 로드되었습니다.');
+            console.log(`사용 가능한 API 키: ${API_KEYS.length}개`);
+        });
+    </script>
+</body>
+</html>
